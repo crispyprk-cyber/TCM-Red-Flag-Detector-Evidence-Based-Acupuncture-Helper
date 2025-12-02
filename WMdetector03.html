@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TCM Red Flag & Evidence-Based Acupuncture Helper</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f4f7fb;
+      color: #222;
+    }
+    header {
+      background: #1f3b73;
+      color: #fff;
+      padding: 16px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #e2e6f0;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin: 14px 0 6px;
+    }
+    .left-panel {
+      flex: 1 1 58%;
+      min-width: 340px;
+    }
+    .right-panel {
+      flex: 1 1 38%;
+      min-width: 300px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccd2e0;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    textarea {
+      min-height: 50px;
+      resize: vertical;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    .small-label {
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .btn-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #1f3b73;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e2e6f0;
+      color: #222;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin: 2px 4px 2px 0;
+    }
+    .pill.red {
+      background: #ffe5e5;
+      color: #8b0000;
+    }
+    .pill.yellow {
+      background: #fff7da;
+      color: #7a5a00;
+    }
+    .pill.green {
+      background: #e0f7ec;
+      color: #0b6245;
+    }
+    .result-section {
+      margin-bottom: 14px;
+    }
+    .result-section h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #e3e9f7;
+      color: #1f3b73;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 4px;
+    }
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #555;
+      border-top: 1px dashed #dde1eb;
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+    #bmiValue {
+      font-weight: 700;
+    }
+    #bmiCategory {
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+    ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+    ul li {
+      margin-bottom: 4px;
+    }
+    .evidence-condition {
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f2f5ff;
+      border: 1px solid #dde3fb;
+    }
+    .evidence-condition strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .evidence-link {
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .evidence-link a {
+      color: #1f3b73;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>TCM Red Flag Detector & Evidence-Based Acupuncture Helper</h1>
+  <p>
+    Educational tool for TCM students/practitioners to scan a chart for red flags, suggest Western differentials & referrals,
+    and display acupuncture evidence (meta-analyses/RCTs) for common conditions.
+  </p>
+</header>
+
+<main>
+  <div class="layout">
+    <!-- LEFT: INPUTS -->
+    <section class="card left-panel">
+      <h2>Patient Chart Input</h2>
+
+      <!-- Patient info -->
+      <h3>Patient Information</h3>
+      <div class="grid-3">
+        <div>
+          <label for="age">Age</label>
+          <input type="number" id="age" min="0" max="120" placeholder="e.g. 45" />
+        </div>
+        <div>
+          <label for="sex">Sex / Gender</label>
+          <select id="sex">
+            <option value="">Select...</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Intersex</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label for="pregnant">Pregnant?</label>
+          <select id="pregnant">
+            <option value="">Unknown / N/A</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label for="race">Race / Ethnicity</label>
+          <select id="race">
+            <option value="">Select...</option>
+            <option>Asian</option>
+            <option>Black / African descent</option>
+            <option>Hispanic / Latinx</option>
+            <option>White</option>
+            <option>Native American / Alaska Native</option>
+            <option>Native Hawaiian / Pacific Islander</option>
+            <option>Mixed / Multiracial</option>
+            <option>Other / Not listed</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vital signs -->
+      <h3>Vital Signs</h3>
+      <div class="grid-3">
+        <div>
+          <label for="bpSys">BP Systolic (mmHg)</label>
+          <input type="number" id="bpSys" placeholder="e.g. 118" />
+        </div>
+        <div>
+          <label for="bpDia">BP Diastolic (mmHg)</label>
+          <input type="number" id="bpDia" placeholder="e.g. 76" />
+        </div>
+        <div>
+          <label for="hr">Heart Rate (bpm)</label>
+          <input type="number" id="hr" placeholder="e.g. 72" />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="rr">Respiratory Rate (/min)</label>
+          <input type="number" id="rr" placeholder="e.g. 14" />
+        </div>
+        <div>
+          <label for="temp">Temperature (°F)</label>
+          <input type="number" id="temp" step="0.1" placeholder="e.g. 98.6" />
+        </div>
+        <div>
+          <label for="spo2">SpO₂ (%)</label>
+          <input type="number" id="spo2" placeholder="e.g. 98" />
+        </div>
+      </div>
+
+      <!-- Anthropometrics & BMI -->
+      <h3>Anthropometrics & BMI</h3>
+      <p class="small-label">
+        Enter either metric or imperial values (or both). BMI will be calculated automatically from the most complete set.
+      </p>
+      <div class="grid-4">
+        <div>
+          <label for="weightKg">Weight (kg)</label>
+          <input type="number" id="weightKg" step="0.1" placeholder="e.g. 70" oninput="updateBMI('metric')" />
+        </div>
+        <div>
+          <label for="heightCm">Height (cm)</label>
+          <input type="number" id="heightCm" step="0.1" placeholder="e.g. 170" oninput="updateBMI('metric')" />
+        </div>
+        <div>
+          <label for="weightLb">Weight (lb)</label>
+          <input type="number" id="weightLb" step="0.1" placeholder="e.g. 154" oninput="updateBMI('imperial')" />
+        </div>
+        <div>
+          <label for="heightIn">Height (in)</label>
+          <input type="number" id="heightIn" step="0.1" placeholder="e.g. 67" oninput="updateBMI('imperial')" />
+        </div>
+      </div>
+      <div>
+        <span class="small-label">BMI:</span>
+        <div id="bmiValue">–</div>
+        <div id="bmiCategory"></div>
+      </div>
+
+      <!-- TCM Observation -->
+      <h3>TCM Observation</h3>
+      <div class="grid-3">
+        <div>
+          <label for="tongue">Tongue</label>
+          <textarea id="tongue" placeholder="Color, coat, shape, moisture..."></textarea>
+        </div>
+        <div>
+          <label for="pulse">Pulse</label>
+          <textarea id="pulse" placeholder="Quality, depth, rate..."></textarea>
+        </div>
+        <div>
+          <label for="shen">Shen / Overall Observation</label>
+          <textarea id="shen" placeholder="Spirit, posture, voice, complexion, demeanor..."></textarea>
+        </div>
+      </div>
+
+      <!-- 16 Questions -->
+      <h3>16 Key Questions (Free-Text Summary)</h3>
+      <p class="small-label">
+        Use these to summarize your HPI + ROS. The detector will scan them for red-flag keywords and condition clues.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="q1">1. Chief Complaint & Onset</label>
+          <textarea id="q1" placeholder="Main complaint, onset (sudden/gradual), trauma?"></textarea>
+        </div>
+        <div>
+          <label for="q2">2. Pain Details</label>
+          <textarea id="q2" placeholder="Location, quality, radiation, severity, timing... low back, head, knee, etc."></textarea>
+        </div>
+        <div>
+          <label for="q3">3. Chest & Breathing</label>
+          <textarea id="q3" placeholder="Chest pain/tightness, SOB, dyspnea, palpitations..."></textarea>
+        </div>
+        <div>
+          <label for="q4">4. Head & Neurologic</label>
+          <textarea id="q4" placeholder="Headache, migraine, dizziness, vision/speech changes, weakness..."></textarea>
+        </div>
+        <div>
+          <label for="q5">5. GI / Abdomen</label>
+          <textarea id="q5" placeholder="Nausea, vomiting, blood in stool, severe abdominal pain..."></textarea>
+        </div>
+        <div>
+          <label for="q6">6. GU / Urinary</label>
+          <textarea id="q6" placeholder="Dysuria, retention, hematuria, flank pain..."></textarea>
+        </div>
+        <div>
+          <label for="q7">7. Gyne / OB (if applicable)</label>
+          <textarea id="q7" placeholder="Pregnancy, bleeding, severe pelvic pain..."></textarea>
+        </div>
+        <div>
+          <label for="q8">8. Fever / Chills / Infections</label>
+          <textarea id="q8" placeholder="High fever, rigors, recent infection, sepsis concerns..."></textarea>
+        </div>
+        <div>
+          <label for="q9">9. Skin & Bleeding</label>
+          <textarea id="q9" placeholder="Rash, petechiae, easy bruising, uncontrolled bleeding..."></textarea>
+        </div>
+        <div>
+          <label for="q10">10. Mental / Emotional</label>
+          <textarea id="q10" placeholder="Suicidal ideation, psychosis, confusion, agitation..."></textarea>
+        </div>
+        <div>
+          <label for="q11">11. Sleep & Fatigue</label>
+          <textarea id="q11" placeholder="Insomnia, apnea, profound fatigue, night sweats..."></textarea>
+        </div>
+        <div>
+          <label for="q12">12. Musculoskeletal</label>
+          <textarea id="q12" placeholder="Low back pain, neck pain, knee pain, trauma, inability to bear weight..."></textarea>
+        </div>
+        <div>
+          <label for="q13">13. Endocrine / Metabolic</label>
+          <textarea id="q13" placeholder="Weight loss/gain, polyuria, polydipsia..."></textarea>
+        </div>
+        <div>
+          <label for="q14">14. Cardiovascular Risk Factors</label>
+          <textarea id="q14" placeholder="Hx MI, stroke, HTN, diabetes, hyperlipidemia, smoking..."></textarea>
+        </div>
+        <div>
+          <label for="q15">15. Medications / Allergies</label>
+          <textarea id="q15" placeholder="Anticoagulants, steroids, chemo, severe allergies..."></textarea>
+        </div>
+        <div>
+          <label for="q16">16. Other Notable Findings</label>
+          <textarea id="q16" placeholder="Anything else concerning you as a practitioner"></textarea>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="analyzeChart()">Analyze Chart</button>
+        <button type="button" class="btn-secondary" onclick="clearAll()">Clear All</button>
+      </div>
+      <p class="disclaimer">
+        This tool is for educational support for trained practitioners and students.
+        It does <strong>not</strong> diagnose or treat, and does not replace a licensed biomedical provider.
+        Always follow your local laws, scope of practice, and emergency protocols.
+      </p>
+    </section>
+
+    <!-- RIGHT: OUTPUTS -->
+    <section class="card right-panel">
+      <h2>Analysis Output</h2>
+
+      <div class="result-section" id="redFlagsSection">
+        <h3>Red Flag Detector <span class="badge">High Priority</span></h3>
+        <div id="redFlagsOutput">
+          <span class="pill green">No red flags detected yet. Enter chart data and click “Analyze Chart”.</span>
+        </div>
+      </div>
+
+      <div class="result-section" id="dxSection">
+        <h3>Possible Western / Biomedicine Differentials <span class="badge">For MD/DO/NP/PA Review</span></h3>
+        <ul id="dxOutput">
+          <li class="small-label">Fill in the chart and click <strong>Analyze Chart</strong> to see pattern-based suggestions.</li>
+        </ul>
+      </div>
+
+      <div class="result-section" id="referralSection">
+        <h3>Suggested Western Referrals</h3>
+        <ul id="referralOutput">
+          <li class="small-label">Referrals are suggestions only. Use clinical judgment and local referral networks.</li>
+        </ul>
+      </div>
+
+      <div class="result-section" id="evidenceSection">
+        <h3>Evidence-Based Acupuncture Research (Meta-Analysis / RCT)</h3>
+        <div id="evidenceOutput">
+          <p class="small-label">
+            If the chart suggests conditions like chronic low back pain, migraine, tension-type headache,
+            or knee osteoarthritis, related RCTs and meta-analyses will appear here, with links.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Safety reminder:</strong> Red flags such as chest pain with SOB, stroke-like symptoms,
+        active suicidal ideation, severe trauma, or sepsis signs generally require emergency evaluation.
+        When in doubt, err on the side of higher-level care and patient safety.
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // ----------- BMI CALCULATION -----------
+  let updatingBMI = false;
+
+  function updateBMI(source) {
+    if (updatingBMI) return;
+    updatingBMI = true;
+
+    const weightKgEl = document.getElementById("weightKg");
+    const heightCmEl = document.getElementById("heightCm");
+    const weightLbEl = document.getElementById("weightLb");
+    const heightInEl = document.getElementById("heightIn");
+
+    let weightKg = parseFloat(weightKgEl.value);
+    let heightCm = parseFloat(heightCmEl.value);
+    let weightLb = parseFloat(weightLbEl.value);
+    let heightIn = parseFloat(heightInEl.value);
+
+    let bmi = null;
+
+    // If metric values are available, use them and update imperial
+    if (source === "metric" && !isNaN(weightKg) && !isNaN(heightCm) && heightCm > 0) {
+      const heightM = heightCm / 100;
+      bmi = weightKg / (heightM * heightM);
+
+      const calcLb = weightKg * 2.20462;
+      const calcIn = heightCm / 2.54;
+      if (isNaN(weightLb)) {
+        weightLbEl.value = calcLb.toFixed(1);
+        weightLb = calcLb;
+      }
+      if (isNaN(heightIn)) {
+        heightInEl.value = calcIn.toFixed(1);
+        heightIn = calcIn;
+      }
+    }
+    // If imperial values are available, use them and update metric
+    else if (source === "imperial" && !isNaN(weightLb) && !isNaN(heightIn) && heightIn > 0) {
+      bmi = 703 * weightLb / (heightIn * heightIn);
+
+      const calcKg = weightLb / 2.20462;
+      const calcCm = heightIn * 2.54;
+      if (isNaN(weightKg)) {
+        weightKgEl.value = calcKg.toFixed(1);
+        weightKg = calcKg;
+      }
+      if (isNaN(heightCm)) {
+        heightCmEl.value = calcCm.toFixed(1);
+        heightCm = calcCm;
+      }
+    }
+    // If user filled both systems inconsistently, pick whichever is complete (metric first)
+    else {
+      if (!isNaN(weightKg) && !isNaN(heightCm) && heightCm > 0) {
+        const heightM = heightCm / 100;
+        bmi = weightKg / (heightM * heightM);
+      } else if (!isNaN(weightLb) && !isNaN(heightIn) && heightIn > 0) {
+        bmi = 703 * weightLb / (heightIn * heightIn);
+      }
+    }
+
+    const bmiValueEl = document.getElementById("bmiValue");
+    const bmiCategoryEl = document.getElementById("bmiCategory");
+
+    if (bmi && isFinite(bmi)) {
+      const bmiRounded = bmi.toFixed(1);
+      bmiValueEl.textContent = bmiRounded;
+
+      let category = "";
+      if (bmi < 18.5) category = "Underweight";
+      else if (bmi < 25) category = "Normal weight";
+      else if (bmi < 30) category = "Overweight";
+      else category = "Obesity";
+
+      bmiCategoryEl.textContent = "Category: " + category;
+    } else {
+      bmiValueEl.textContent = "–";
+      bmiCategoryEl.textContent = "";
+    }
+
+    updatingBMI = false;
+  }
+
+  // ----------- UTILITIES -----------
+  function getNumber(id) {
+    const v = document.getElementById(id).value.trim();
+    if (v === "") return null;
+    const n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+
+  function collectAllText() {
+    const ids = [
+      "tongue","pulse","shen",
+      "q1","q2","q3","q4","q5","q6","q7","q8",
+      "q9","q10","q11","q12","q13","q14","q15","q16"
+    ];
+    let combined = "";
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.value) combined += " " + el.value.toLowerCase();
+    });
+    return combined;
+  }
+
+  // ----------- CORE ANALYSIS -----------
+  function analyzeChart() {
+    const redFlags = [];
+    const dxSuggestions = [];
+    const referrals = new Set();
+
+    const age = getNumber("age");
+    const sex = document.getElementById("sex").value;
+    const pregnant = document.getElementById("pregnant").value;
+    const race = document.getElementById("race").value;
+
+    const bpSys = getNumber("bpSys");
+    const bpDia = getNumber("bpDia");
+    const hr = getNumber("hr");
+    const rr = getNumber("rr");
+    const temp = getNumber("temp");
+    const spo2 = getNumber("spo2");
+
+    const allText = collectAllText();
+
+    // --- Vital sign red flags ---
+    if (bpSys !== null && bpSys >= 180) {
+      redFlags.push("Severely elevated systolic BP (≥ 180 mmHg): consider hypertensive emergency / urgent evaluation.");
+      dxSuggestions.push("Hypertensive urgency/emergency (rule out end-organ damage).");
+      referrals.add("Primary care / Internal medicine");
+      referrals.add("Emergency department");
+    }
+    if (bpDia !== null && bpDia >= 110) {
+      redFlags.push("Severely elevated diastolic BP (≥ 110 mmHg).");
+      dxSuggestions.push("Hypertensive urgency/emergency (rule out end-organ damage).");
+      referrals.add("Primary care / Internal medicine");
+      referrals.add("Emergency department");
+    }
+    if (bpSys !== null && bpSys < 90) {
+      redFlags.push("Low systolic BP (< 90 mmHg): possible hypotension / shock, especially with dizziness, confusion, or chest pain.");
+      dxSuggestions.push("Hypotension / possible shock (rule out sepsis, cardiac, or hemorrhagic causes).");
+      referrals.add("Emergency department");
+    }
+
+    if (hr !== null && (hr < 50 || hr > 120)) {
+      redFlags.push("Abnormal heart rate (< 50 or > 120 bpm).");
+      dxSuggestions.push("Arrhythmia or other cardiac issue (needs further evaluation).");
+      referrals.add("Primary care / Cardiology");
+    }
+
+    if (rr !== null && (rr < 10 || rr > 24)) {
+      redFlags.push("Abnormal respiratory rate (< 10 or > 24 per minute).");
+      dxSuggestions.push("Respiratory compromise or metabolic issue (rule out pneumonia, COPD, PE, acidosis, etc.).");
+      referrals.add("Emergency department");
+    }
+
+    if (temp !== null) {
+      if (temp >= 101.3) {
+        redFlags.push("Fever (≥ 101.3°F) – consider significant infection, especially if tachycardic or hypotensive.");
+        dxSuggestions.push("Possible serious infection (rule out pneumonia, pyelonephritis, sepsis, etc.).");
+        referrals.add("Primary care / Urgent care");
+      } else if (temp <= 95) {
+        redFlags.push("Hypothermia (≤ 95°F) – can be life threatening in frail or elderly patients.");
+        dxSuggestions.push("Hypothermia – needs biomedical evaluation.");
+        referrals.add("Emergency department");
+      }
+    }
+
+    if (spo2 !== null && spo2 < 92) {
+      redFlags.push("Low oxygen saturation (< 92%) – possible respiratory compromise.");
+      dxSuggestions.push("Hypoxemia (rule out pneumonia, COPD exacerbation, PE, heart failure, etc.).");
+      referrals.add("Emergency department / Pulmonology");
+    }
+
+    // --- Text-based red flags ---
+    const patterns = [
+      {
+        regex: /(crushing|pressure-like).*(chest pain|chest tightness)|\bchest pain\b|\bchest tightness\b/,
+        message: "Chest pain or tightness reported – screen for acute coronary syndrome or other serious cardiopulmonary causes.",
+        dx: [
+          "Acute coronary syndrome (e.g., myocardial infarction, unstable angina).",
+          "Pulmonary embolism, aortic dissection, or pneumothorax (depending on associated features)."
+        ],
+        refs: ["Emergency department", "Cardiology"]
+      },
+      {
+        regex: /(shortness of breath|sob|dyspnea|difficulty breathing)/,
+        message: "Shortness of breath reported – may indicate serious cardiac or pulmonary condition.",
+        dx: [
+          "Asthma/COPD exacerbation, pneumonia, pulmonary embolism, heart failure, or anxiety-related dyspnea."
+        ],
+        refs: ["Emergency department", "Pulmonology", "Cardiology"]
+      },
+      {
+        regex: /(worst headache of my life|thunderclap headache|sudden severe headache)/,
+        message: "Sudden severe 'worst headache of life' – concerning for subarachnoid hemorrhage.",
+        dx: [
+          "Subarachnoid hemorrhage, intracranial hemorrhage, or other acute neurologic emergency."
+        ],
+        refs: ["Emergency department", "Neurology"]
+      },
+      {
+        regex: /(slurred speech|facial droop|one-sided weakness|hemiparesis|paralysis|cannot move (arm|leg))/,
+        message: "Focal neurologic deficits (speech changes, facial droop, unilateral weakness) – stroke red flag.",
+        dx: [
+          "Acute stroke or transient ischemic attack (TIA)."
+        ],
+        refs: ["Emergency department", "Neurology"]
+      },
+      {
+        regex: /(vomiting blood|hematemesis|coffee ground vomit|blood in stool|black tarry stool|melena|bright red blood)/,
+        message: "GI bleeding symptoms (hematemesis, melena, hematochezia).",
+        dx: [
+          "Upper or lower GI bleed (e.g., peptic ulcer disease, varices, diverticular bleed, malignancy)."
+        ],
+        refs: ["Emergency department", "Gastroenterology"]
+      },
+      {
+        regex: /(severe abdominal pain|abdomen is rigid|board-like)/,
+        message: "Severe abdominal pain / peritoneal signs – can indicate surgical abdomen.",
+        dx: [
+          "Peritonitis, appendicitis, perforated viscus, bowel obstruction, or other surgical emergency."
+        ],
+        refs: ["Emergency department", "General surgery"]
+      },
+      {
+        regex: /(cannot urinate|unable to urinate|urinary retention)/,
+        message: "Acute urinary retention reported.",
+        dx: [
+          "Acute urinary retention due to obstruction, neurologic cause, or medication effect."
+        ],
+        refs: ["Emergency department", "Urology"]
+      },
+      {
+        regex: /(suicidal|suicide|homicidal|kill myself|kill (him|her|them))/,
+        message: "Active suicidal or homicidal thoughts reported.",
+        dx: [
+          "Acute psychiatric emergency (suicidal/homicidal ideation)."
+        ],
+        refs: ["Emergency department / Psychiatric emergency", "Psychiatry"]
+      },
+      {
+        regex: /(confused|disoriented|not making sense|hallucinations|seeing things|hearing voices)/,
+        message: "Confusion or acute change in mental status.",
+        dx: [
+          "Delirium or acute psychosis; rule out metabolic, infectious, neurologic, or toxic causes."
+        ],
+        refs: ["Emergency department", "Neurology", "Psychiatry"]
+      },
+      {
+        regex: /(severe trauma|car accident|fell from|fall from|fracture|deformity|bone sticking)/,
+        message: "History of significant trauma or suspected fracture.",
+        dx: [
+          "Fracture, internal bleeding, spinal injury, or other traumatic injury."
+        ],
+        refs: ["Emergency department", "Orthopedics"]
+      },
+      {
+        regex: /(chest pain).*(shortness of breath|sob|dyspnea)/,
+        message: "Chest pain plus shortness of breath – particularly concerning for cardiopulmonary emergency.",
+        dx: [
+          "Acute coronary syndrome vs pulmonary embolism vs tension pneumothorax (rule out urgently)."
+        ],
+        refs: ["Emergency department", "Cardiology", "Pulmonology"]
+      },
+      {
+        regex: /(fever|chills).*(confused|hypotension|low blood pressure|rapid heart rate|tachycardia)/,
+        message: "Fever with hypotension or confusion – possible sepsis.",
+        dx: [
+          "Possible sepsis; rule out source (lung, urinary tract, skin, abdominal, etc.)."
+        ],
+        refs: ["Emergency department"]
+      },
+      {
+        regex: /(sudden vision loss|loss of vision|blind in one eye|double vision)/,
+        message: "Sudden vision changes / loss – ophthalmologic emergency.",
+        dx: [
+          "Retinal detachment, central retinal artery occlusion, stroke, or other acute ophthalmologic/neurologic process."
+        ],
+        refs: ["Emergency department", "Ophthalmology", "Neurology"]
+      }
+    ];
+
+    patterns.forEach(p => {
+      if (p.regex.test(allText)) {
+        redFlags.push(p.message);
+        p.dx.forEach(d => dxSuggestions.push(d));
+        p.refs.forEach(r => referrals.add(r));
+      }
+    });
+
+    // Pregnancy-specific concerns
+    if (pregnant === "yes") {
+      if (/vaginal bleeding|bleeding during pregnancy|heavy bleeding/.test(allText)) {
+        redFlags.push("Bleeding reported during pregnancy – possible obstetric emergency.");
+        dxSuggestions.push("Threatened miscarriage, placental issues, or ectopic pregnancy (depending on gestational age and pain).");
+        referrals.add("Emergency department");
+        referrals.add("OB/GYN");
+      }
+      if (/severe pelvic pain|severe abdominal pain/.test(allText)) {
+        redFlags.push("Severe abdominal/pelvic pain in pregnancy – rule out ectopic pregnancy or other obstetric emergency.");
+        referrals.add("Emergency department");
+        referrals.add("OB/GYN");
+      }
+    }
+
+    // Non–immediate red flags / notable differentials
+    if (/chronic cough|cough.*> ?3 weeks|coughing for months|long-term cough/.test(allText)) {
+      dxSuggestions.push("Chronic cough: consider asthma, chronic bronchitis, GERD, post-nasal drip, or other pulmonary causes.");
+      referrals.add("Primary care / Pulmonology");
+    }
+    if (/weight loss|unintentional weight loss/.test(allText)) {
+      dxSuggestions.push("Unintentional weight loss: rule out malignancy, hyperthyroidism, chronic infection, malabsorption, depression.");
+      referrals.add("Primary care / Internal medicine");
+    }
+    if (/polyuria|polydipsia|frequent urination.*thirsty/.test(allText)) {
+      dxSuggestions.push("Polyuria and polydipsia: screen for diabetes mellitus.");
+      referrals.add("Primary care / Endocrinology");
+    }
+    if (/chest tightness.*worse with exertion|exertional chest pain/.test(allText)) {
+      dxSuggestions.push("Stable angina vs other exertional cardiopulmonary causes.");
+      referrals.add("Cardiology");
+    }
+    if (/snoring|stops breathing at night|apnea/.test(allText)) {
+      dxSuggestions.push("Sleep-disordered breathing (e.g., obstructive sleep apnea).");
+      referrals.add("Sleep specialist / Pulmonology");
+    }
+    if (/panic attack|anxiety|constant worry/.test(allText)) {
+      dxSuggestions.push("Anxiety spectrum / panic disorder (once serious medical causes ruled out).");
+      referrals.add("Primary care / Psychiatry / Psychology");
+    }
+
+    renderRedFlags(redFlags);
+    renderDx(dxSuggestions);
+    renderReferrals(referrals);
+    renderEvidence(allText);
+  }
+
+  function renderRedFlags(redFlags) {
+    const container = document.getElementById("redFlagsOutput");
+    container.innerHTML = "";
+
+    if (redFlags.length === 0) {
+      const span = document.createElement("span");
+      span.className = "pill green";
+      span.textContent = "No specific red flags detected based on the entered text and vital signs. Continue full assessment and use your clinical judgment.";
+      container.appendChild(span);
+      return;
+    }
+
+    redFlags.forEach(msg => {
+      const pill = document.createElement("div");
+      pill.className = "pill red";
+      pill.textContent = msg;
+      container.appendChild(pill);
+    });
+  }
+
+  function renderDx(dxSuggestions) {
+    const list = document.getElementById("dxOutput");
+    list.innerHTML = "";
+
+    if (dxSuggestions.length === 0) {
+      const li = document.createElement("li");
+      li.className = "small-label";
+      li.textContent = "No specific pattern-based differentials suggested. Consider routine primary care evaluation if appropriate.";
+      list.appendChild(li);
+      return;
+    }
+
+    const seen = new Set();
+    dxSuggestions.forEach(d => {
+      if (!seen.has(d)) {
+        seen.add(d);
+        const li = document.createElement("li");
+        li.textContent = d;
+        list.appendChild(li);
+      }
+    });
+  }
+
+  function renderReferrals(referralsSet) {
+    const list = document.getElementById("referralOutput");
+    list.innerHTML = "";
+
+    if (referralsSet.size === 0) {
+      const li = document.createElement("li");
+      li.className = "small-label";
+      li.textContent = "No specific referral targets triggered. Consider primary care as a starting point if biomedical evaluation is indicated.";
+      list.appendChild(li);
+      return;
+    }
+
+    referralsSet.forEach(r => {
+      const li = document.createElement("li");
+      li.textContent = r;
+      list.appendChild(li);
+    });
+  }
+
+  // ----------- EVIDENCE MODULE WITH LINKS -----------
+  const evidenceDB = {
+    clbp: {
+      label: "Chronic Low Back Pain (CLBP)",
+      items: [
+        {
+          title: "Bayesian network meta-analysis of acupuncture for chronic aspecific low back pain",
+          details: "Randomized controlled trials show acupuncture improves pain and disability vs control, with statistically significant effects (p < 0.05).",
+          ref: "Baroncini A et al., J Orthop Surg Res 2022.",
+          url: "https://josr-online.biomedcentral.com/articles/10.1186/s13018-022-03212-3"
+        },
+        {
+          title: "Pragmatic RCT of acupuncture in older adults with chronic low back pain",
+          details: "Older adults receiving acupuncture had greater improvements in back pain–related disability at 6–12 months versus usual medical care.",
+          ref: "DeBar LL et al., BackInAction trial.",
+          url: "https://pubmed.ncbi.nlm.nih.gov/40938602/"
+        }
+      ]
+    },
+    migraine: {
+      label: "Migraine (prophylaxis / frequency reduction)",
+      items: [
+        {
+          title: "Multicentre RCT: manual acupuncture vs sham and usual care",
+          details: "Twenty sessions of manual acupuncture were superior to sham and usual care for episodic migraine prophylaxis (reduced migraine days, p < 0.05).",
+          ref: "Xu S et al., BMJ 2020.",
+          url: "https://www.bmj.com/content/368/bmj.m697"
+        },
+        {
+          title: "Systematic review & meta-analysis of acupuncture for migraine",
+          details: "Meta-analysis of RCTs shows acupuncture significantly reduces migraine frequency and pain scores vs control conditions.",
+          ref: "Yang C et al., 2024 systematic review.",
+          url: "https://www.sciencedirect.com/science/article/pii/S0965229924000645"
+        }
+      ]
+    },
+    tth: {
+      label: "Tension-Type Headache (TTH)",
+      items: [
+        {
+          title: "Systematic review & meta-analysis of acupuncture for TTH",
+          details: "Evidence suggests acupuncture reduces headache frequency and intensity compared with sham or no treatment, with significant pooled effects.",
+          ref: "Kang W et al., Front Neurol 2023.",
+          url: "https://www.frontiersin.org/articles/10.3389/fneur.2022.943495/full"
+        },
+        {
+          title: "Meta-analysis: acupuncture for tension-type headache",
+          details: "Systematic review concludes acupuncture is effective for frequent episodic or chronic TTH compared with routine care.",
+          ref: "Davis MA et al., J Pain 2008.",
+          url: "https://www.jpain.org/article/S1526-5900(08)00503-8/fulltext"
+        }
+      ]
+    },
+    koa: {
+      label: "Knee Osteoarthritis (KOA)",
+      items: [
+        {
+          title: "Systematic review & network meta-analysis of acupuncture for KOA",
+          details: "Electroacupuncture showed greater pain relief than manual acupuncture and NSAIDs, with significant standardized mean differences.",
+          ref: "Liu CY et al., BMJ Evid Based Med 2024.",
+          url: "https://ebm.bmj.com/content/29/6/374"
+        },
+        {
+          title: "Network meta-analysis of acupuncture-related therapies for KOA",
+          details: "Various acupuncture-based interventions demonstrated significant improvements in pain and function vs control conditions.",
+          ref: "Ma W et al., 2023 network meta-analysis.",
+          url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10615442/"
+        }
+      ]
+    }
+  };
+
+  function detectEvidenceConditions(allText) {
+    const conditions = new Set();
+
+    if (/low back pain|low-back pain|lumbar pain|lumbar spine pain|chronic back pain/.test(allText)) {
+      conditions.add("clbp");
+    }
+    if (/migraine/.test(allText)) {
+      conditions.add("migraine");
+    }
+    if (/tension-type headache|tension headache/.test(allText)) {
+      conditions.add("tth");
+    }
+    if (/knee pain|knee osteoarthritis|knee oa|gonarthrosis/.test(allText)) {
+      conditions.add("koa");
+    }
+
+    return Array.from(conditions);
+  }
+
+  function renderEvidence(allText) {
+    const container = document.getElementById("evidenceOutput");
+    container.innerHTML = "";
+
+    const keys = detectEvidenceConditions(allText);
+
+    if (keys.length === 0) {
+      const p = document.createElement("p");
+      p.className = "small-label";
+      p.textContent =
+        "No specific evidence conditions detected from the chart text. " +
+        "Mention terms like 'chronic low back pain', 'migraine', 'tension-type headache', or 'knee osteoarthritis' to see related meta-analyses and RCTs with links.";
+      container.appendChild(p);
+      return;
+    }
+
+    keys.forEach(key => {
+      const data = evidenceDB[key];
+      if (!data) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "evidence-condition";
+
+      const title = document.createElement("strong");
+      title.textContent = data.label;
+      wrap.appendChild(title);
+
+      const list = document.createElement("ul");
+      data.items.forEach(item => {
+        const li = document.createElement("li");
+        const strong = document.createElement("span");
+        strong.style.fontWeight = "600";
+        strong.textContent = item.title + ": ";
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(item.details + " "));
+
+        const refSpan = document.createElement("span");
+        refSpan.style.fontSize = "0.8rem";
+        refSpan.style.display = "block";
+        refSpan.textContent = "Ref: " + item.ref;
+        li.appendChild(refSpan);
+
+        if (item.url) {
+          const linkSpan = document.createElement("span");
+          linkSpan.className = "evidence-link";
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "View study";
+          linkSpan.appendChild(a);
+          li.appendChild(linkSpan);
+        }
+
+        list.appendChild(li);
+      });
+
+      wrap.appendChild(list);
+      container.appendChild(wrap);
+    });
+
+    const note = document.createElement("p");
+    note.className = "small-label";
+    note.textContent =
+      "Note: Only randomized controlled trials or systematic reviews/meta-analyses with statistically significant results (typically p < 0.05) are summarized here. " +
+      "Always read the full paper for inclusion criteria, dosing, and applicability before citing or using in clinical decision-making.";
+    container.appendChild(note);
+  }
+
+  // ----------- CLEAR FORM -----------
+  function clearAll() {
+    document.querySelectorAll("input, textarea, select").forEach(el => {
+      if (el.tagName === "SELECT") {
+        el.value = "";
+      } else {
+        el.value = "";
+      }
+    });
+    document.getElementById("bmiValue").textContent = "–";
+    document.getElementById("bmiCategory").textContent = "";
+
+    renderRedFlags([]);
+    renderDx([]);
+    renderReferrals(new Set());
+    renderEvidence("");
+  }
+
+  // Initialize display once
+  renderRedFlags([]);
+  renderDx([]);
+  renderReferrals(new Set());
+  renderEvidence("");
+</script>
+</body>
+</html>
